@@ -9,11 +9,13 @@ TEST = os.environ.get("TEST", "false") == "true"
 
 
 def send(text):
-    requests.post(
+    r = requests.post(
         f"https://api.telegram.org/bot{TOKEN}/sendMessage",
         data={"chat_id": CHAT, "text": text},
         timeout=20,
     )
+    print(r.status_code, r.text)
+    r.raise_for_status()
 
 
 def rsi(s, n=14):
