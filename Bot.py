@@ -3,8 +3,8 @@ import requests
 import pandas as pd
 import yfinance as yf
 
-TOKEN = os.environ["TG_TOKEN"]
-CHAT = os.environ["TG_CHAT"]
+TOKEN = os.environ["9190497223:AAG1dOKTZC_3jeNjFmn7XO-VO Xj4wyGv4gY"]
+CHAT = os.environ["8080979257"]
 TEST = os.environ.get("TEST", "false") == "true"
 
 
