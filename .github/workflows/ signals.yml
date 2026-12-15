@@ -2,8 +2,15 @@ name: gold-signals
 
 on:
   schedule:
-    - cron: "*/15 * * * 1-5"
+    - cron: "*/5 * * * 0-5"
   workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gold-bot
+  cancel-in-progress: false
 
 jobs:
   run:
@@ -13,10 +20,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
       - run: pip install -r requirements.txt
       - run: python bot.py
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT: ${{ secrets.TG_CHAT }}
+          BALANCE: ${{ vars.BALANCE }}
           TEST: ${{ github.event_name == 'workflow_dispatch' }}
-          
+      - name: Save state
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain state.json)" ]; then
+            git config user.name "bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add state.json
+            git commit -m "state"
+            git push
+          fi
